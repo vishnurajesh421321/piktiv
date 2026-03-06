@@ -1,1 +1,17 @@
-<p>photos works!</p>
+<div  #scrollContainer (scroll)="onScroll()" [ngClass]="{'overflow-hidden': loading()}" class="flex photo-container">
+  @if (loading()) {
+    <div class="spinner-container">
+        <mat-spinner  diameter="100" class="spinner"></mat-spinner>
+    </div>
+  }
+  @for (photo of photos(); track photo.id) {
+    <mat-card class="card" appearance="outlined">
+      <img [src]="photo.download_url" mat-card-image  [alt]="photo.author">
+      <div class="hover-container">
+        <button (click)="gotoPhoto(photo)" mat-flat-button color="primary" class="view-button" matButton="filled">View photo</button>
+
+      </div>
+    </mat-card>
+  }
+</div>
+<!--[width]="photo.width" [height]="photo.height" [ngSrc]="photo.download_url"-->

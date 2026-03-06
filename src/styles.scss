@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+@use './app/styles/base/reset' as *;
+@use './app/styles/utilities/flex' as *;
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}

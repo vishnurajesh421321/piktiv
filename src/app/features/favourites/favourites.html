@@ -1,1 +1,9 @@
-<p>favourites works!</p>
+@for (photo of favouritesService.getAllFavourites(); track photo.id) {
+  <mat-card class="card" appearance="outlined">
+    <img [src]="photo.download_url" mat-card-image  [alt]="photo.author">
+    <div class="hover-container">
+      <button (click)="gotoPhoto(photo)" mat-flat-button color="primary" class="view-button" matButton="filled">View photo</button>
+
+    </div>
+  </mat-card>
+}

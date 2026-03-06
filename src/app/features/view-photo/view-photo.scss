@@ -1,0 +1,14 @@
+.view-photo-container {
+  padding: 1.5rem;
+  .card {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    button{
+      position: absolute;
+      bottom: 2rem;
+      width: 250px;
+      left: calc(50% - 125px);
+    }
+  }
+}
