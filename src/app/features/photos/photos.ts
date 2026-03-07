@@ -1,4 +1,13 @@
-import {Component, DestroyRef, ElementRef, inject, OnInit, signal, ViewChild} from '@angular/core';
+import {
+  AfterViewInit, ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  OnInit,
+  signal, viewChild,
+} from '@angular/core';
 import {Photo} from '../models/photos.interface';
 import {ApiService} from '../../shared/services/api-service';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
@@ -8,6 +17,7 @@ import {NgClass} from '@angular/common';
 import {Router} from '@angular/router';
 import {FavouritesService} from '../../shared/services/favourites-service';
 import {CustomCard} from '../../shared/components/custom-card/custom-card';
+import {ScrollPositionService} from './services/scroll-position-service';
 
 @Component({
   selector: 'app-photos',
@@ -18,20 +28,44 @@ import {CustomCard} from '../../shared/components/custom-card/custom-card';
   ],
   templateUrl: './photos.html',
   styleUrl: './photos.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class Photos implements OnInit {
-  @ViewChild('scrollContainer') scrollContainer!: ElementRef<HTMLDivElement>;
+export class Photos implements OnInit, AfterViewInit {
+  scrollingRef = viewChild<ElementRef<HTMLElement>>('scrollContainer');
   apiService =inject(ApiService);
   destroyRef = inject(DestroyRef);
   favouritesService = inject(FavouritesService);
   router = inject(Router);
+  scrollPositionsService = inject(ScrollPositionService);
   defaultSize = 15
   size = signal<number>(this.defaultSize);
   loading = signal<boolean>(false)
   photos = signal<Photo[] | null>(null);
+  constructor() {
+    effect(() => {
+      if (this.scrollPositionsService._scrollY()) {
+        if(this.scrollingRef()) {
+          const el = this.scrollingRef()?.nativeElement;
+          el?.scrollTo({
+            top: this.scrollPositionsService._scrollY(),
+            behavior: 'smooth',
+          })
+        }
+      }
+    });
+  }
   ngOnInit(): void {
     this.loadPhotos();
   }
+ngAfterViewInit(): void {
+  if (this.scrollPositionsService._scrollY() && this.scrollingRef()) {
+    const el = this.scrollingRef()?.nativeElement;
+    el?.scrollTo({
+      top: this.scrollPositionsService._scrollY(),
+      behavior: 'smooth',
+    })
+  }
+}
   loadPhotos(delayResponse = 0, shouldScrollToTop = false): void {
     this.loading.set(true)
     this.apiService.photos(this.size()).pipe(takeUntilDestroyed(this.destroyRef), delay(delayResponse)).subscribe(photos => {
@@ -43,11 +77,11 @@ export class Photos implements OnInit {
     }
   }
   onScroll(): void {
-    if (this.loading()) {
+    const el = this.scrollingRef()?.nativeElement;
+    if (this.loading() || !el) {
       return
     }
-
-    const el = this.scrollContainer.nativeElement;
+    this.scrollPositionsService.savePosition(el.scrollTop)
     const threshold = 100;
 
     const position = el.scrollTop + el.clientHeight;
@@ -59,10 +93,11 @@ export class Photos implements OnInit {
     }
   }
   scrollToTop(): void {
-    const el = this.scrollContainer?.nativeElement;
+    const el = this.scrollingRef()?.nativeElement;
 
-    if (!el) return;
-
+    if (!el) {
+      return;
+    }
     const target = el.scrollHeight * 0.8;
 
     el.scrollTo({

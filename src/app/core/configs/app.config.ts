@@ -13,7 +13,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptorsFromDi()),
     provideRouter(routes, withInMemoryScrolling({
       scrollPositionRestoration: 'enabled',
-      anchorScrolling: 'enabled'
     })),
     { provide: RouteReuseStrategy, useClass: CustomReuseStrategy },
     { provide: ErrorHandler, useClass: GlobalErrorHandler },

@@ -3,7 +3,7 @@
     <app-header/>
   </header>
   <main>
-    <router-outlet></router-outlet>
+    <router-outlet (attach)="onRouteAttach($event)"></router-outlet>
   </main>
 </section>
 

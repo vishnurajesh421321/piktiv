@@ -1,4 +1,4 @@
-import {Component, input, output} from '@angular/core';
+import {ChangeDetectionStrategy, Component, input, output} from '@angular/core';
 import {MatButton} from "@angular/material/button";
 import {MatCard, MatCardImage} from "@angular/material/card";
 import {Photo} from '../../../features/models/photos.interface';
@@ -12,6 +12,7 @@ import {Photo} from '../../../features/models/photos.interface';
     ],
   templateUrl: './custom-card.html',
   styleUrl: './custom-card.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CustomCard {
    photo = input.required<Photo>();

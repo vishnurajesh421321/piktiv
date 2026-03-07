@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject, OnInit} from '@angular/core';
 import {FavouritesService} from '../../shared/services/favourites-service';
 import {Photo} from '../models/photos.interface';
 import {Router} from '@angular/router';
@@ -13,6 +13,7 @@ import {NgClass} from '@angular/common';
   ],
   templateUrl: './favourites.html',
   styleUrl: './favourites.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Favourites implements OnInit {
   router = inject(Router);

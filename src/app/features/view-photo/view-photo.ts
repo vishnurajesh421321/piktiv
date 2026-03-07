@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ApiService} from '../../shared/services/api-service';
 import {AsyncPipe} from '@angular/common';
@@ -15,6 +15,7 @@ import {FavouritesService} from '../../shared/services/favourites-service';
   ],
   templateUrl: './view-photo.html',
   styleUrl: './view-photo.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ViewPhoto {
    favouritesService = inject(FavouritesService);
