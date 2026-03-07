@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import {firstValueFrom, of} from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewPhoto } from './view-photo';
 import { ApiService } from '../../shared/services/api-service';

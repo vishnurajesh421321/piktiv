@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { Photos } from './features/photos/photos';
 import { Favourites } from './features/favourites/favourites';
 import { ViewPhoto } from './features/view-photo/view-photo';
-import {NotFound} from './core/components/not-found/not-found';
+import { NotFound } from './core/components/not-found/not-found';
 
 export const routes: Routes = [
   {

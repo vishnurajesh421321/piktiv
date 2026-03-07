@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach } from 'vitest';
-import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { environment } from '../../../environments/environment';
 import { Photo } from '../../features/models/photos.interface';
-import {ApiService} from './api-service';
+import { ApiService } from './api-service';
 
 describe('ApiService', () => {
   let service: ApiService;
@@ -43,9 +43,7 @@ describe('ApiService', () => {
       expect(photos[0]).toEqual(mockPhoto);
     });
 
-    const req = httpMock.expectOne(
-      `${environment.apiBaseUrl}v2/list?limit=${limit}`
-    );
+    const req = httpMock.expectOne(`${environment.apiBaseUrl}v2/list?limit=${limit}`);
 
     expect(req.request.method).toBe('GET');
 
@@ -59,9 +57,7 @@ describe('ApiService', () => {
       expect(photo).toEqual(mockPhoto);
     });
 
-    const req = httpMock.expectOne(
-      `${environment.apiBaseUrl}/id/${id}/info`
-    );
+    const req = httpMock.expectOne(`${environment.apiBaseUrl}/id/${id}/info`);
 
     expect(req.request.method).toBe('GET');
 

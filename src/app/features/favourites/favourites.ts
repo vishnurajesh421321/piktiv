@@ -4,7 +4,7 @@ import { Photo } from '../models/photos.interface';
 import { Router } from '@angular/router';
 import { CustomCard } from '../../shared/components/custom-card/custom-card';
 import { NgClass } from '@angular/common';
-import {MatCard, MatCardTitle} from '@angular/material/card';
+import { MatCard, MatCardTitle } from '@angular/material/card';
 
 @Component({
   selector: 'app-favourites',

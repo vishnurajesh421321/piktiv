@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { StorageService } from './storage-service';
 import { Photo } from '../../features/models/photos.interface';
-import {FavouritesService} from './favourites-service';
+import { FavouritesService } from './favourites-service';
 
 describe('FavouritesService', () => {
   let service: FavouritesService;

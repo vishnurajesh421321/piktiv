@@ -1,12 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import {
-  HttpErrorResponse,
-  HttpHandler,
-  HttpRequest,
-  HttpEvent,
-} from '@angular/common/http';
+import { HttpErrorResponse, HttpHandler, HttpRequest, HttpEvent } from '@angular/common/http';
 import { throwError, of, firstValueFrom } from 'rxjs';
-import {HttpErrorInterceptor} from './http-error-interceptor';
+import { HttpErrorInterceptor } from './http-error-interceptor';
 
 describe('HttpErrorInterceptor', () => {
   let interceptor: HttpErrorInterceptor;
@@ -43,9 +38,7 @@ describe('HttpErrorInterceptor', () => {
       url: '/test',
     });
 
-    vi.mocked(nextHandler.handle).mockReturnValue(
-      throwError(() => errorResponse),
-    );
+    vi.mocked(nextHandler.handle).mockReturnValue(throwError(() => errorResponse));
 
     expect(firstValueFrom(interceptor.intercept(req, nextHandler))).rejects.toThrow(
       'Network error',
@@ -66,9 +59,7 @@ describe('HttpErrorInterceptor', () => {
       url: '/test',
     });
 
-    vi.mocked(nextHandler.handle).mockReturnValue(
-      throwError(() => errorResponse),
-    );
+    vi.mocked(nextHandler.handle).mockReturnValue(throwError(() => errorResponse));
 
     expect(firstValueFrom(interceptor.intercept(req, nextHandler))).rejects.toThrow(
       'Photo not found',
@@ -88,9 +79,7 @@ describe('HttpErrorInterceptor', () => {
       url: '/test',
     });
 
-    vi.mocked(nextHandler.handle).mockReturnValue(
-      throwError(() => errorResponse),
-    );
+    vi.mocked(nextHandler.handle).mockReturnValue(throwError(() => errorResponse));
 
     expect(firstValueFrom(interceptor.intercept(req, nextHandler))).rejects.toThrow(
       'Something went wrong',

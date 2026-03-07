@@ -1,9 +1,9 @@
-import {Component, inject, OnDestroy} from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './core/layout/header/header';
 import { ScrollPositionService } from './features/photos/services/scroll-position-service';
 import { Photos } from './features/photos/photos';
-import {StorageService} from './shared/services/storage-service';
+import { StorageService } from './shared/services/storage-service';
 
 @Component({
   selector: 'app-root',
@@ -20,6 +20,6 @@ export class App implements OnDestroy {
     }
   }
   ngOnDestroy() {
-    this.storageService.clearAllSessions()
+    this.storageService.clearAllSessions();
   }
 }
