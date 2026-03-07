@@ -10,7 +10,7 @@
   gap: 10px;
   app-custom-card {
     width: 45%;
-    @include responsive(xs-small) {
+    @include responsive(small) {
       width: 30%;
     }
   }

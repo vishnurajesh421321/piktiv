@@ -1,3 +1,4 @@
+@use './app/styles/abstracts' as *;
 :host {
   display: block;
 }
@@ -24,11 +25,14 @@
     transition: opacity ease-in-out 0.3s;
     overflow: hidden;
     .view-button {
-      width: 200px;
+      width: 150px;
       opacity: 0;
       transform: translateY(80px);
       transition: all 0.3s ease-out !important;
       margin-bottom: 20px;
+      @include responsive(small) {
+        width: 200px;
+      }
     }
   }
   &:hover {
