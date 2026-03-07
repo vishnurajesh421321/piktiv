@@ -8,9 +8,8 @@ describe('ViewPhoto', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ViewPhoto]
-    })
-    .compileComponents();
+      imports: [ViewPhoto],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ViewPhoto);
     component = fixture.componentInstance;

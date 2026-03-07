@@ -1,5 +1,8 @@
-<div [ngClass]="{'full-height': favouritesService.getAllFavourites().length > 3}" class="flex photo-container">
+<div
+  [ngClass]="{ 'full-height': favouritesService.getAllFavourites().length > 3 }"
+  class="flex photo-container"
+>
   @for (photo of favouritesService.getAllFavourites(); track photo.id) {
-    <app-custom-card [photo]="photo" (selectedPhoto)="gotoPhoto($event)"/>
+    <app-custom-card [photo]="photo" (selectedPhoto)="gotoPhoto($event)" />
   }
 </div>

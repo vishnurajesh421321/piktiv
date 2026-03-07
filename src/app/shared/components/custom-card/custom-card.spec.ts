@@ -8,9 +8,8 @@ describe('CustomCard', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CustomCard]
-    })
-    .compileComponents();
+      imports: [CustomCard],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CustomCard);
     component = fixture.componentInstance;

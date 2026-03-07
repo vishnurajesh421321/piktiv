@@ -1,6 +1,14 @@
 <mat-card class="card" appearance="outlined">
-  <img [src]="photo().download_url" mat-card-image  [alt]="photo().author">
+  <img [src]="photo().download_url" mat-card-image [alt]="photo().author" />
   <div class="hover-container">
-    <button (click)="selectPhoto(photo())" mat-flat-button color="primary" class="view-button" matButton="filled">View photo</button>
+    <button
+      (click)="selectPhoto(photo())"
+      mat-flat-button
+      color="primary"
+      class="view-button"
+      matButton="filled"
+    >
+      View photo
+    </button>
   </div>
 </mat-card>

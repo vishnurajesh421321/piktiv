@@ -8,9 +8,8 @@ describe('Favourites', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Favourites]
-    })
-    .compileComponents();
+      imports: [Favourites],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Favourites);
     component = fixture.componentInstance;

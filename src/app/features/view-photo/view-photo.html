@@ -1,6 +1,8 @@
 <div class="view-photo-container">
   <mat-card class="card" appearance="outlined">
-    <img [src]="(imageInfo$ | async)?.download_url" alt="{{imageId}}">
-    <button (click)="removePhotoFromFavourites()" color="primary" matButton="filled">Remove from favourites</button>
+    <img [src]="(imageInfo$ | async)?.download_url" alt="{{ imageId }}" />
+    <button (click)="removePhotoFromFavourites()" color="primary" matButton="filled">
+      Remove from favourites
+    </button>
   </mat-card>
 </div>

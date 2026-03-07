@@ -1,11 +1,16 @@
-<div  #scrollContainer (scroll)="onScroll()" [ngClass]="{'overflow-hidden': loading()}" class="flex photo-container">
+<div
+  #scrollContainer
+  (scroll)="onScroll()"
+  [ngClass]="{ 'overflow-hidden': loading() }"
+  class="flex photo-container"
+>
   @if (loading()) {
     <div class="spinner-container">
-        <mat-spinner  diameter="100" class="spinner"></mat-spinner>
+      <mat-spinner diameter="100" class="spinner"></mat-spinner>
     </div>
   }
   @for (photo of photos(); track photo.id) {
-    <app-custom-card [photo]="photo" (selectedPhoto)="gotoPhoto($event)"/>
+    <app-custom-card [photo]="photo" (selectedPhoto)="gotoPhoto($event)" />
   }
 </div>
 <!--[width]="photo.width" [height]="photo.height" [ngSrc]="photo.download_url"-->
