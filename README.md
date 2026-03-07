@@ -1,59 +1,65 @@
 # PhotoLibrary
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+PhotoLibrary is an Angular 21 application for browsing a photo feed, viewing photo details, and managing favorites.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Browse photos in a scrollable gallery.
+- Infinite loading behavior to fetch additional photos while scrolling.
+- View individual photos via route-based detail pages.
+- Mark and manage favorite photos.
+- Includes a dedicated not-found page for unknown routes.
 
-```bash
-ng serve
-```
+## Tech stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 21 (standalone components)
+- Angular Material
+- RxJS
+- Vitest for unit tests
+- ESLint + Prettier for code quality and formatting
 
-## Code scaffolding
+## Getting started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Prerequisites
 
-```bash
-ng generate component component-name
-```
+- Node.js 20+
+- npm 11+
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Install dependencies
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Run the app
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Then open `http://localhost:4200/` in your browser.
 
-For end-to-end (e2e) testing, run:
+## Scripts
 
-```bash
-ng e2e
-```
+- `npm start` - start the development server.
+- `npm run build` - build the project.
+- `npm run watch` - build in watch mode using development configuration.
+- `npm test` - run unit tests with Vitest.
+- `npm run lint` - run ESLint.
+- `npm run format` - format files with Prettier.
+- `npm run format:check` - verify formatting with Prettier.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Project structure
 
-## Additional Resources
+- `src/app/features/photos` - gallery listing and infinite-scroll behavior.
+- `src/app/features/view-photo` - single photo page.
+- `src/app/features/favourites` - favorites page.
+- `src/app/shared` - shared components and services (API and favorites handling).
+- `src/app/core` - app-wide configuration, error handling, and layout.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Routing overview
+
+- `/` and `/photos` -> gallery.
+- `/photos/:photoId` -> photo detail.
+- `/favorites` -> favorites.
+- Any unknown path -> not-found page.
