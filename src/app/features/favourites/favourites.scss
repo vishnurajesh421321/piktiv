@@ -17,3 +17,15 @@
 .full-height {
   height: 100%;
 }
+.no-images {
+  display: flex;
+  width: 80%;
+  height: 100%;
+  margin: auto;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  .icon{
+    width: 100px;
+  }
+}

@@ -4,10 +4,11 @@ import { Photo } from '../models/photos.interface';
 import { Router } from '@angular/router';
 import { CustomCard } from '../../shared/components/custom-card/custom-card';
 import { NgClass } from '@angular/common';
+import {MatCard, MatCardTitle} from '@angular/material/card';
 
 @Component({
   selector: 'app-favourites',
-  imports: [CustomCard, NgClass],
+  imports: [CustomCard, NgClass, MatCard, MatCardTitle],
   templateUrl: './favourites.html',
   styleUrl: './favourites.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

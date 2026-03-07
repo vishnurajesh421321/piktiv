@@ -2,6 +2,17 @@
   [ngClass]="{ 'full-height': favouritesService.getAllFavourites().length > 3 }"
   class="flex photo-container"
 >
+  @if (favouritesService.getAllFavourites().length === 0) {
+    <div class="container">
+      <mat-card class="no-images" appearance="outlined">
+        <mat-card-title>No favorites found</mat-card-title>
+
+        <div class="icon">
+          <img src="assets/no-images.svg" alt="no_images">
+        </div>
+      </mat-card>
+    </div>
+  }
   @for (photo of favouritesService.getAllFavourites(); track photo.id) {
     <app-custom-card [photo]="photo" (selectedPhoto)="gotoPhoto($event)" />
   }

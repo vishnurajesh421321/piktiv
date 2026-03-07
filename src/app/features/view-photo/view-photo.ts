@@ -23,6 +23,6 @@ export class ViewPhoto {
 
   protected removePhotoFromFavourites() {
     this.favouritesService.removeFromFavourites(this.imageId);
-    void this.router.navigate(['/favourites']);
+    void this.router.navigate(['/favorites']);
   }
 }
