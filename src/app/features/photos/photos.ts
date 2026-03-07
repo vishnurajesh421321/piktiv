@@ -2,26 +2,19 @@ import {Component, DestroyRef, ElementRef, inject, OnInit, signal, ViewChild} fr
 import {Photo} from '../models/photos.interface';
 import {ApiService} from '../../shared/services/api-service';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {
-  MatCard,
-  MatCardImage,
-} from '@angular/material/card';
 import {delay} from 'rxjs';
 import {MatProgressSpinner} from '@angular/material/progress-spinner';
 import {NgClass} from '@angular/common';
-import {MatButton} from '@angular/material/button';
-import {Router, RouterLink} from '@angular/router';
+import {Router} from '@angular/router';
 import {FavouritesService} from '../../shared/services/favourites-service';
+import {CustomCard} from '../../shared/components/custom-card/custom-card';
 
 @Component({
   selector: 'app-photos',
   imports: [
-    MatCard,
-    MatCardImage,
     MatProgressSpinner,
     NgClass,
-    MatButton,
-    RouterLink,
+    CustomCard,
   ],
   templateUrl: './photos.html',
   styleUrl: './photos.scss',

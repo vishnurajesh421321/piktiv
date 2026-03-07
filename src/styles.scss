@@ -1,8 +1,12 @@
 @use './app/styles/base/reset' as *;
 @use './app/styles/utilities/flex' as *;
+@use './app/styles/abstracts' as *;
 html,
 body {
   height: 100%;
   width: 100%;
   overflow-x: hidden;
+}
+.mdc-circular-progress__circle-clipper {
+  width: 100% !important;
 }

@@ -10,6 +10,7 @@ export const routes: Routes = [{
 },{
   path: 'photos',
   component: Photos,
+  data: {reuse: true, storeScroll: true},
 },
   {
     path: 'favourites',

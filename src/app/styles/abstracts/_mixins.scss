@@ -1,0 +1,14 @@
+@use 'breakpoints' as *;
+@use 'sass:map';
+
+@mixin responsive($size) {
+  $width: map.get($breakpoints, $size);
+
+  @if $width == null {
+    @error "Breakpoint `#{$size}` not found. Available: #{map.keys($breakpoints)}";
+  }
+
+  @media (min-width: $width) {
+    @content;
+  }
+}

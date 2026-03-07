@@ -4,9 +4,11 @@
     position: relative;
     display: flex;
     justify-content: center;
+    max-height: 80vh;
+    overflow: auto;
     button{
-      position: absolute;
-      bottom: 2rem;
+      position: fixed;
+      bottom: 5rem;
       width: 250px;
       left: calc(50% - 125px);
     }

@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {ApiService} from '../../shared/services/api-service';
 import {AsyncPipe} from '@angular/common';
 import {MatCard} from '@angular/material/card';
@@ -21,9 +21,11 @@ export class ViewPhoto {
    activatedRoute  = inject(ActivatedRoute);
    imageId: string = this.activatedRoute.snapshot.params['photoId'];
    apiService = inject(ApiService);
+   router = inject(Router);
    imageInfo$ = this.apiService.photoById(Number(this.imageId));
 
   protected removePhotoFromFavourites() {
-    this.favouritesService.removeFromFavourites(Number(this.imageId))
+    this.favouritesService.removeFromFavourites(this.imageId);
+    void this.router.navigate(['/favourites']);
   }
 }

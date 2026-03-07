@@ -9,16 +9,16 @@ export class FavouritesService {
   private storageKey = 'favorites';
   private storageService = inject(StorageService);
   private storedPhotos = signal<Photo[]>([])
-  private photoMap = new Map<number, Photo>();
+  private photoMap = new Map<string, Photo>();
   addToFavourites(photo: Photo): void {
-    if(!this.photoMap.has(photo.id)) {
-      this.photoMap.set(photo.id, photo);
+    if(!this.photoMap.has(photo.id.toString())) {
+      this.photoMap.set(photo.id.toString(), photo);
     } else {
       return;
     }
     this.storePhotos();
   }
-  removeFromFavourites(id: number): void {
+  removeFromFavourites(id: string): void {
     if(this.photoMap.has(id)) {
       this.photoMap.delete(id);
     } else {
@@ -37,7 +37,7 @@ export class FavouritesService {
     const storedPhotos = this.storageService.getItem<Photo[]>(this.storageKey);
     if(storedPhotos) {
       storedPhotos.forEach(photo => {
-        this.photoMap.set(photo.id, photo);
+        this.photoMap.set(photo.id.toString(), photo);
       })
     }
     this.storedPhotos.set([...this.photoMap.values()])

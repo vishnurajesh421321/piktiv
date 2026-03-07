@@ -1,9 +1,5 @@
-@for (photo of favouritesService.getAllFavourites(); track photo.id) {
-  <mat-card class="card" appearance="outlined">
-    <img [src]="photo.download_url" mat-card-image  [alt]="photo.author">
-    <div class="hover-container">
-      <button (click)="gotoPhoto(photo)" mat-flat-button color="primary" class="view-button" matButton="filled">View photo</button>
-
-    </div>
-  </mat-card>
-}
+<div [ngClass]="{'full-height': favouritesService.getAllFavourites().length > 3}" class="flex photo-container">
+  @for (photo of favouritesService.getAllFavourites(); track photo.id) {
+    <app-custom-card [photo]="photo" (selectedPhoto)="gotoPhoto($event)"/>
+  }
+</div>
