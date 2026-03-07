@@ -90,7 +90,7 @@ export class Photos implements OnInit, AfterViewInit {
 
     if (position >= height - threshold) {
       this.size.update((size) => size + this.defaultSize);
-      this.loadPhotos(4000, true);
+      this.loadPhotos(300, true);
     }
   }
   scrollToTop(): void {
