@@ -27,7 +27,7 @@ describe('CustomCard', () => {
     fixture.detectChanges();
   });
 
-  it('renders image and emits selected photo on click', () => {
+  it('should renders image and emits selected photo on click', () => {
     const emitSpy = vi.spyOn(component.selectedPhoto, 'emit');
 
     const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;

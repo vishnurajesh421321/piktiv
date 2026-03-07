@@ -1,101 +1,225 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ElementRef, signal } from '@angular/core';
-import { vi } from 'vitest';
+import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import { of } from 'rxjs';
+import { Router } from '@angular/router';
 import { Photos } from './photos';
 import { ApiService } from '../../shared/services/api-service';
 import { FavouritesService } from '../../shared/services/favourites-service';
 import { ScrollPositionService } from './services/scroll-position-service';
-import { Router } from '@angular/router';
 import { Photo } from '../models/photos.interface';
 
 describe('Photos', () => {
   let component: Photos;
   let fixture: ComponentFixture<Photos>;
-  let apiService: { photos: ReturnType<typeof vi.fn> };
-  let favouritesService: { addToFavourites: ReturnType<typeof vi.fn> };
-  let router: { navigate: ReturnType<typeof vi.fn> };
-  let scrollPositionsService: { _scrollY: any; savePosition: ReturnType<typeof vi.fn> };
 
-  const photo: Photo = {
-    id: 1,
-    author: 'Author',
-    width: 100,
-    height: 100,
-    url: 'https://example.com',
-    download_url: 'https://picsum.photos/id/1/100/100',
+  const mockPhotos: Photo[] = [
+    {
+      id: 1,
+      author: 'John Doe',
+      width: 5000,
+      height: 3333,
+      url: 'https://example.com/photo/1',
+      download_url: 'https://example.com/photo/1/download',
+    },
+    {
+      id: 2,
+      author: 'Jane Doe',
+      width: 4000,
+      height: 3000,
+      url: 'https://example.com/photo/2',
+      download_url: 'https://example.com/photo/2/download',
+    },
+  ];
+
+  const apiServiceMock = {
+    photos: vi.fn(),
+  };
+
+  const favouritesServiceMock = {
+    addToFavourites: vi.fn(),
+  };
+
+  const routerMock = {
+    navigate: vi.fn().mockResolvedValue(true),
+  };
+
+  const scrollPositionServiceMock = {
+    _scrollY: vi.fn(() => 0),
+    savePosition: vi.fn(),
   };
 
   beforeEach(async () => {
-    apiService = { photos: vi.fn().mockReturnValue(of([photo])) };
-    favouritesService = { addToFavourites: vi.fn() };
-    router = { navigate: vi.fn().mockResolvedValue(true) };
-    scrollPositionsService = { _scrollY: signal(0), savePosition: vi.fn() };
+    vi.useFakeTimers();
+    vi.clearAllMocks();
+
+    apiServiceMock.photos.mockReturnValue(of(mockPhotos));
 
     await TestBed.configureTestingModule({
       imports: [Photos],
       providers: [
-        { provide: ApiService, useValue: apiService },
-        { provide: FavouritesService, useValue: favouritesService },
-        { provide: Router, useValue: router },
-        { provide: ScrollPositionService, useValue: scrollPositionsService },
+        { provide: ApiService, useValue: apiServiceMock },
+        { provide: FavouritesService, useValue: favouritesServiceMock },
+        { provide: Router, useValue: routerMock },
+        { provide: ScrollPositionService, useValue: scrollPositionServiceMock },
       ],
-    }).compileComponents();
+    })
+      .overrideComponent(Photos, {
+        set: {
+          template: '',
+        },
+      })
+      .compileComponents();
 
     fixture = TestBed.createComponent(Photos);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
-  it('loads photos on init', async () => {
-    expect(apiService.photos).toHaveBeenCalledWith(component.defaultSize);
-    await new Promise((resolve) => setTimeout(resolve));
-    expect(component.photos()).toEqual([photo]);
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('should create the component', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should call loadPhotos on init', () => {
+    const spy = vi.spyOn(component, 'loadPhotos');
+
+    component.ngOnInit();
+
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('should load photos and update signals', () => {
+    component.loadPhotos();
+
+    expect(component.loading()).toBe(true);
+    expect(apiServiceMock.photos).toHaveBeenCalledWith(component.size());
+
+    vi.advanceTimersByTime(1);
+
     expect(component.loading()).toBe(false);
+    expect(component.photos()).toEqual(mockPhotos);
   });
 
-  it('adds clicked photo to favourites and navigates to photo page', () => {
-    component['gotoPhoto'](photo);
+  it('should call scrollToTop when shouldScrollToTop is true', () => {
+    const scrollSpy = vi.spyOn(component, 'scrollToTop').mockImplementation(() => {});
 
-    expect(favouritesService.addToFavourites).toHaveBeenCalledWith(photo);
-    expect(router.navigate).toHaveBeenCalledWith(['photos', photo.id]);
+    component.loadPhotos(0, true);
+    vi.advanceTimersByTime(1);
+
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
   });
 
-  it('loads more photos when scroll reaches threshold', () => {
-    const scrollTo = vi.fn();
-    const elementRef = {
-      nativeElement: {
-        scrollTop: 910,
-        clientHeight: 100,
-        scrollHeight: 1000,
-        scrollTo,
-      } as unknown as HTMLElement,
-    } as ElementRef<HTMLElement>;
-    vi.spyOn(component, 'scrollingRef').mockReturnValue(elementRef);
+  it('should not run onScroll when loading is true', () => {
+    component.loading.set(true);
+
+    const el = {
+      scrollTop: 500,
+      clientHeight: 500,
+      scrollHeight: 1000,
+      scrollTo: vi.fn(),
+    };
+
+    (component as any).scrollingRef = vi.fn(() => ({
+      nativeElement: el,
+    }));
+
+    component.onScroll();
+
+    expect(scrollPositionServiceMock.savePosition).not.toHaveBeenCalled();
+  });
+
+  it('should save scroll position on scroll', () => {
+    const el = {
+      scrollTop: 200,
+      clientHeight: 400,
+      scrollHeight: 1200,
+      scrollTo: vi.fn(),
+    };
+
+    (component as any).scrollingRef = vi.fn(() => ({
+      nativeElement: el,
+    }));
 
     component.loading.set(false);
-    const loadPhotosSpy = vi.spyOn(component, 'loadPhotos');
+
     component.onScroll();
 
-    expect(scrollPositionsService.savePosition).toHaveBeenCalledWith(910);
-    expect(component.size()).toBe(component.defaultSize * 2);
-    expect(loadPhotosSpy).toHaveBeenCalledWith(4000, true);
+    expect(scrollPositionServiceMock.savePosition).toHaveBeenCalledWith(200);
   });
 
-  it('does not trigger infinite load while already loading', () => {
-    component.loading.set(true);
-    const elementRef = {
-      nativeElement: {
-        scrollTop: 910,
-        clientHeight: 100,
-        scrollHeight: 1000,
-        scrollTo: vi.fn(),
-      } as unknown as HTMLElement,
-    } as ElementRef<HTMLElement>;
-    vi.spyOn(component, 'scrollingRef').mockReturnValue(elementRef);
+  it('should increase size and load more photos when near bottom', () => {
+    const loadSpy = vi.spyOn(component, 'loadPhotos').mockImplementation(() => {});
+    const initialSize = component.size();
+
+    const el = {
+      scrollTop: 700,
+      clientHeight: 500,
+      scrollHeight: 1250,
+      scrollTo: vi.fn(),
+    };
+
+    (component as any).scrollingRef = vi.fn(() => ({
+      nativeElement: el,
+    }));
+
+    component.loading.set(false);
 
     component.onScroll();
 
-    expect(component.size()).toBe(component.defaultSize);
+    expect(scrollPositionServiceMock.savePosition).toHaveBeenCalledWith(700);
+    expect(component.size()).toBe(initialSize + component.defaultSize);
+    expect(loadSpy).toHaveBeenCalledWith(4000, true);
+  });
+
+  it('should scroll to top target in scrollToTop', () => {
+    const scrollTo = vi.fn();
+    const el = {
+      scrollHeight: 1000,
+      scrollTo,
+    };
+
+    (component as any).scrollingRef = vi.fn(() => ({
+      nativeElement: el,
+    }));
+
+    component.scrollToTop();
+
+    expect(scrollTo).toHaveBeenCalledWith({
+      top: 800,
+      behavior: 'auto',
+    });
+  });
+
+  it('should do nothing in scrollToTop when no element exists', () => {
+    (component as any).scrollingRef = vi.fn(() => undefined);
+
+    expect(() => component.scrollToTop()).not.toThrow();
+  });
+
+  it('should restore scroll position in ngAfterViewInit', () => {
+    const scrollTo = vi.fn();
+
+    scrollPositionServiceMock._scrollY.mockReturnValue(300);
+    (component as any).scrollingRef = vi.fn(() => ({
+      nativeElement: { scrollTo },
+    }));
+
+    component.ngAfterViewInit();
+
+    expect(scrollTo).toHaveBeenCalledWith({
+      top: 300,
+      behavior: 'smooth',
+    });
+  });
+
+  it('should add to favourites and navigate in gotoPhoto', async () => {
+    const photo = mockPhotos[0];
+
+    await (component as any).gotoPhoto(photo);
+
+    expect(favouritesServiceMock.addToFavourites).toHaveBeenCalledWith(photo);
+    expect(routerMock.navigate).toHaveBeenCalledWith(['photos', photo.id]);
   });
 });
